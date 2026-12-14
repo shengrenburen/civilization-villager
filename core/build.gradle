@@ -1,0 +1,60 @@
+plugins {
+	id 'java'
+}
+
+group = 'dev.civilization'
+version = project.findProperty('mod_version') ?: '0.1.0-phase0'
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// 只用 API：真正的绑定由 Minecraft 自带的 Log4j 提供（core 依旧不依赖 Minecraft）
+	compileOnly 'org.slf4j:slf4j-api:2.0.13'
+
+	testImplementation platform('org.junit:junit-bom:5.10.2')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testImplementation 'org.junit.platform:junit-platform-launcher'
+	testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.13'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 21
+}
+
+/*
+ * Gradle 的 Test worker 会用 UTF-8 的 @argfile 传 classpath，而 java 启动器按系统 ANSI
+ * 代码页解码它。本项目位于中文目录下，测试类因此一律 ClassNotFoundException。
+ * 这里同时保留标准 test 任务（ASCII 路径下可用），并提供一个走 JavaExec 的 testPlain：
+ * classpath 作为普通命令行参数传递，没有编码陷阱。check 绑定到 testPlain。
+ */
+tasks.named('test') {
+	useJUnitPlatform()
+	testLogging {
+		events 'passed', 'skipped', 'failed'
+		exceptionFormat = 'full'
+	}
+	// 中文/非 ASCII 路径下必然失败，详见上面的注释
+	onlyIf { isAsciiPath(project.projectDir.absolutePath) }
+}
+
+tasks.register('testPlain', JavaExec) {
+	group = 'verification'
+	description = '在非 ASCII 路径下也能跑的测试任务（绕过 Gradle test worker）'
+	dependsOn tasks.named('testClasses')
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'dev.civilization.testkit.JUnitRunner'
+	args 'dev.civilization'
+	// 控制台固定 UTF-8，避免中文断言信息在 cp936 终端里变成乱码
+	jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8'
+}
+
+tasks.named('check') {
+	dependsOn tasks.named('testPlain')
+}
+
+static boolean isAsciiPath(String path) {
+	return path.codePoints().allMatch(c -> c < 128)
+}
