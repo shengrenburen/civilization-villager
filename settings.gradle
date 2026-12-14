@@ -1,0 +1,13 @@
+pluginManagement {
+	repositories {
+		maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'living-civilization'
+
+// core：纯 Java 逻辑（性格、生命周期、决策协议），**不含任何 Minecraft 依赖**
+// mod ：Fabric 模组，只做事件钩子、世界交互与配置
+include 'core', 'mod'
