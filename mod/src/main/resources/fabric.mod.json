@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "livingcivilization",
+  "version": "${version}",
+  "name": "有智村民 · 自生长文明",
+  "description": "给每个村民一份独立的、会成长也会消亡的心智。14M 级小模型只做有限选择，硬约束 FSM 负责一切执行；文明、建筑风格与经济从局部规则中统计性涌现。",
+  "authors": [
+    "lead"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.civilization.CivilizationMod"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
