@@ -1,0 +1,24 @@
+plugins {
+	id 'base'
+}
+
+group = providers.gradleProperty('maven_group').getOrElse('dev.civilization')
+version = providers.gradleProperty('mod_version').getOrElse('0.1.0-phase0')
+
+// 一次构建覆盖两个子项目
+tasks.named('build') {
+	dependsOn ':core:build', ':mod:build'
+}
+
+tasks.named('clean') {
+	dependsOn ':core:clean', ':mod:clean'
+}
+
+/** 把 ai-service 一起打成发行包，方便"一个压缩包就能跑"。 */
+tasks.register('bundleAiService', Zip) {
+	archiveFileName = "living-civilization-${project.version}-ai-service.zip"
+	destinationDirectory = layout.buildDirectory.dir('distributions')
+	from('ai-service') {
+		exclude '**/__pycache__/**', '**/.venv/**', '**/.pytest_cache/**'
+	}
+}
