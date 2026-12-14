@@ -1,0 +1,24 @@
+# 统一的换行与二进制判定，避免 Windows/Linux 协作时整文件 diff
+* text=auto eol=lf
+
+# Windows 脚本必须是 CRLF，否则 cmd 下可能出现解析问题
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Gradle wrapper 的脚本在 Linux/macOS 上要可执行
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+# 二进制：不要做文本转换，也不要在 diff 里展开
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+
+# 生成物与锁文件：折叠在 diff / 语言统计之外
+*.lock linguist-generated
+gradle/wrapper/gradle-wrapper.jar linguist-vendored
