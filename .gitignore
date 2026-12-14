@@ -1,0 +1,141 @@
+# ---------------------------------------------------------------------------
+# Living Civilization — .gitignore
+# Java / Gradle / Minecraft / Python / IDE / OS
+# ---------------------------------------------------------------------------
+
+# --- Gradle ---------------------------------------------------------------
+.gradle/
+build/
+gradle-app.setting
+.gradletasknamecache
+
+# --- Java -----------------------------------------------------------------
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+*.hprof
+out/
+bin/
+target/
+*.jfr
+
+# --- Minecraft / Fabric dev run -------------------------------------------
+# 注意：这些规则必须锚定到仓库根（前导 /），否则 `config/` 会连
+# `mod/src/main/java/dev/civilization/config/` 一起忽略（编译直接失败），
+# `smoke/` 会连 `scripts/smoke/` 一起忽略。
+/run/
+runs/
+run/
+/logs/
+/crash-reports/
+/saves/
+/mods/
+/world/
+/config/
+/smoke/
+/eula.txt
+eula.txt
+server.properties
+/banned-ips.json
+/banned-players.json
+/ops.json
+/usercache.json
+/whitelist.json
+/usercache/
+/versions/
+/libraries/
+/assets/
+/resourcepacks/
+/shaderpacks/
+/options.txt
+*.log
+
+# 说明：run/ 与 config/ 只在开发期出现；发布用的 config 示例请放在 docs/ 下
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# --- 本地工具链（体积大，不入库；见 README 的"Toolchain"一节） --------------
+tools/
+*.zip
+
+# --- 冒烟脚本的编译输出 ----------------------------------------------------
+scripts/smoke/out/
+
+# --- IDE ------------------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.code-workspace
+nbproject/private/
+.nb-gradle/
+
+# --- OS -------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- 本地秘密（永远不要提交） ---------------------------------------------
+*.env
+.env
+.env.*
+secrets.json
+*.pem
+*.key
+
+# --- 例外规则（必须放在最后！） -------------------------------------------
+# gitignore 的规则是"最后匹配者生效"，而上面有 `*.jar`。
+# 这条否定规则如果写在上面的 Java 段里，会被 `*.jar` 重新忽略，
+# 结果是 clone 下来没有 wrapper jar，`./gradlew` 直接报错。
+!gradle/wrapper/gradle-wrapper.jar
+!gradlew
+!gradlew.bat
